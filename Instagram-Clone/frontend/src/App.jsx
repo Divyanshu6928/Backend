@@ -1,13 +1,19 @@
 import { RouterProvider } from "react-router"
 import { routes } from "./route"
-import './style.scss'
+import './features/shared/global.scss'
+import { AuthProvider } from "./features/auth/auth.context"
+import { PostContextProvider } from "./features/post/post.context"
 
 function App() {
  
 
   return (
     <>
-        <RouterProvider router={routes}/>
+      <AuthProvider>
+        <PostContextProvider>
+          <RouterProvider router={routes}/>
+        </PostContextProvider>
+      </AuthProvider>  
     </>
   )
 }

@@ -1,0 +1,100 @@
+
+.create-post-page {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: #fafafa;
+
+    .form-container {
+        width: 100%;
+        max-width: 450px;
+        padding: 2rem;
+        background-color: #ffffff;
+        border-radius: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #262626;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+
+            .post-image-label {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1.2rem;
+                border: 2px dashed #C13584;
+                border-radius: 1rem;
+                color: #C13584;
+                cursor: pointer;
+                transition: 0.2s ease;
+
+                &:hover {
+                    background-color: #fff5fa;
+                    border-color: #833AB4;
+                }
+            }
+
+            input[type="text"] {
+                padding: 0.9rem 1rem;
+                border: 1px solid #ddd;
+                border-radius: 0.8rem;
+                outline: none;
+                font-size: 1rem;
+                transition: border 0.2s ease;
+
+                &:focus {
+                    border-color: #C13584;
+                }
+            }
+
+            .button {
+                padding: 0.9rem;
+                border: none;
+                border-radius: 0.8rem;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: transform 0.2s ease, opacity 0.2s ease;
+            }
+
+            .primary-button {
+                background: linear-gradient(
+                    45deg,
+                    #833AB4,
+                    #E1306C,
+                    #FD1D1D,
+                    #F77737
+                );
+                color: #ffffff;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+
+                &:active {
+                    transform: scale(0.97);
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .create-post-page {
+        padding: 1rem;
+
+        .form-container {
+            padding: 1.5rem;
+        }
+    }
+}

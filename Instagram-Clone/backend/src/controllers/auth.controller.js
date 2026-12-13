@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt')
 
 
 async function registerController(req,res){
-    const {name, username, email, password ,bio, profileImg} = req.body;
+    const {name, email, username, password ,bio, profileImg} = req.body;
     const isUserExist = await userModel.findOne({
         $or:[
             {username},
@@ -22,8 +22,8 @@ async function registerController(req,res){
 
     const user = await userModel.create({
         name:name,
-        username:username,
         email:email,
+        username:username,
         password:hash,
         bio:bio,
         profileImg:profileImg
@@ -66,7 +66,7 @@ async function loginController(req,res){
         })
     }
 
-    const isValidPassword = bcrypt.compare(password,user.password)
+    const isValidPassword = await bcrypt.compare(password,user.password)
 
     if(!isValidPassword){
         return res.status(409).json({
@@ -92,7 +92,22 @@ async function loginController(req,res){
     })
 }
 
+async function getMeContoller(req,res){
+    const userId = req.user.id
+
+    const user = await userModel.findById(userId)
+
+    res.status(200).json({
+        name:user.name,
+        username:user.username,
+        email:user.email,
+        bio:user.bio,
+        profileImg:user.profileImg
+    })
+}
+
 module.exports ={
     registerController,
-    loginController
+    loginController,
+    getMeContoller
 }

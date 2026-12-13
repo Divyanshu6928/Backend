@@ -1,0 +1,87 @@
+.navbar-container{
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 1px 5px 5px  rgb(150, 150, 150);
+    border-bottom-left-radius: 2rem;
+    border-bottom-right-radius: 2rem;
+    
+    .insta-logo{
+        width: 2.5rem;
+        aspect-ratio: 1/1;
+    }
+
+    .nav-right{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        text-align: center;
+
+        .createPost {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgb(243, 78, 243);
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            color: #f5f5f5;
+            gap: 0.4rem;
+            transition: transform 0.15s ease;
+
+            &:active {
+                transform: scale(0.95);
+            }
+
+            button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 0.5rem;
+                border: none;
+                background-color: transparent;
+                padding: 0;
+                color: #f5f5f5;
+                cursor: pointer;
+                text-align: center;
+            }
+
+            .add-icon {
+                width: 1.5rem;
+                aspect-ratio: 1 / 1;
+            }
+        }
+
+        .userDetail {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem;
+            border: 2px solid transparent;
+            border-radius: 2rem;
+            cursor: pointer;
+
+            background:
+                linear-gradient(#ffffff, #ffffff) padding-box,
+                linear-gradient(45deg, #833AB4, #E1306C, #FD1D1D, #F77737, #FCAF45) border-box;
+
+            transition: background 0.3s ease;
+
+            &:hover {
+                background:
+                    linear-gradient(#f5f5f5, #f5f5f5) padding-box,
+                    linear-gradient(45deg, #833AB4, #E1306C, #FD1D1D, #F77737, #FCAF45) border-box;
+            }
+
+            img {
+                width: 24px;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    }
+}

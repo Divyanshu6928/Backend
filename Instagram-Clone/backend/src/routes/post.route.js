@@ -25,4 +25,10 @@ postRoute.get('/details/:postId',identifyUser,postController.getPostDetailsContr
  */
 postRoute.post('/like/:postId',identifyUser,postController.likeController)
 
+/**
+ * @route GET /api/post/feed
+ * @desc Get all posts to show in feed
+ */
+postRoute.get('/feed',identifyUser,postController.getFeedController)
+
 module.exports = postRoute

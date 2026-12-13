@@ -42,7 +42,6 @@ async function getPostController(req, res) {
     })
 }
 
-
 async function getPostDetailsController(req, res) {
     
 
@@ -97,10 +96,19 @@ async function likeController(req,res){
 
 }
 
+async function getFeedController(req,res){
+    const post = await postModel.find().sort({_id :-1}).populate("user","-password")
+
+    res.status(200).json({
+        message : "Post fetched successfully",
+        post
+    })
+}
 
 module.exports = {
     createPostContoller,
     getPostController,
     getPostDetailsController,
-    likeController
+    likeController,
+    getFeedController
 }

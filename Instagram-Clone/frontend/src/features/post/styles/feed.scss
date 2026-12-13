@@ -1,0 +1,68 @@
+.main-feed-container{
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.feed-container{
+    margin-block: 2rem;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    padding-inline: 1rem;
+    padding-block: 0.7rem;
+    // background-color: rgb(182, 158, 158);
+    background-color: #E6E6EB;
+    border-radius: 24px;
+
+
+    gap: 0.4rem;
+
+    .user-container{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.4rem;
+
+        .user-profile{
+        width: 2rem;
+        aspect-ratio: 1/1;
+        }
+    }
+
+    .postImg{
+        width: 30rem;
+        // aspect-ratio: 9/16;
+    }
+
+    .caption{
+        display: flex;
+        flex-direction: row;
+        gap: 0.4rem;
+
+        .username{
+            font-weight: bold;
+        }
+
+        
+    }
+    
+    .icon-container{
+        display: flex;
+        justify-content: space-between;
+
+        button{
+            border:none;
+            background-color: transparent;
+            margin-right: 0.4rem;
+            cursor: pointer;
+        }
+
+        .icons{
+            width: 1.4rem;
+            aspect-ratio: 1/1;
+        }
+    }
+}
+

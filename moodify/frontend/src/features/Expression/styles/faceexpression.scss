@@ -1,0 +1,40 @@
+.main-video-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    // align-items: ;
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    padding-inline: 2rem;
+    padding-block: 2rem;
+
+    .txtFeeling{
+        margin-top: 0.4rem;
+        padding: 0.7rem;
+        border: 1px dashed black;
+        border-radius: 0.6rem;
+    }
+
+    .btnExpression{
+        // width: 23%;
+        margin-top: 0.4rem;
+        padding: 0.7rem;
+        border: none;
+        background-color: rgb(250, 106, 178);
+        border-radius: 0.6rem;
+        color: whitesmoke;
+        cursor: pointer;
+        transition: 0.2s all ease-in-out;
+
+        &:active{
+            transform: scale(0.95);
+        }
+    }
+
+    .video-container{
+        border: 4px solid rgb(250, 106, 178);
+        box-shadow: 0px 0px 10px black;
+        // margin: 6px;
+    }
+}
