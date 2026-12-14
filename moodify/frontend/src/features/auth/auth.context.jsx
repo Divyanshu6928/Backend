@@ -4,9 +4,9 @@ export const AuthContext = createContext()
 
 export const AuthProvider = ({children})=>{
     const [loading, setLoading] = useState(true)
-    const [user,setUSer] = useState(null)
+    const [user,setUser] = useState(null)
 
-    return <AuthContext.Provider value={{loading,setLoading,user,setUSer}}>
+    return <AuthContext.Provider value={{loading,setLoading,user,setUser}}>
         {children}
     </AuthContext.Provider>
 }
