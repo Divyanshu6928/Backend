@@ -6,4 +6,6 @@ const songController = require('../controllers/song.controller')
 
 songRoute.post('/',upload.single('song'),songController.uploadSongController)
 
+songRoute.get('/',songController.getSongController)
+
 module.exports = songRoute

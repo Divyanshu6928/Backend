@@ -3,7 +3,9 @@ const storage = multer.memoryStorage()
 
 const upload = multer({
     storage:storage,
-    limits: 1024*1024*10 // 10MB
+    limits: {
+        fileSize: 1024*1024*10 //10MB
+    }
 })
 
 module.exports = upload

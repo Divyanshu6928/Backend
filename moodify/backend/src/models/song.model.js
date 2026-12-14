@@ -1,6 +1,10 @@
 const mongoose = require("mongoose")
 
 const songSchema = mongoose.Schema({
+    title:{
+        type:String,
+        required:true
+    },
     songUrl:{
         type:String,
         required :[true,"Song is required"]
@@ -8,10 +12,6 @@ const songSchema = mongoose.Schema({
     posterUrl:{
         type:String,
         required :[true,"Song is required"]
-    },
-    title:{
-        type:String,
-        required:true
     },
     mood:{
         type:String,
