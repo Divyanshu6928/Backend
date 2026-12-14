@@ -39,10 +39,10 @@ async function uploadSongController(req,res){
 
 async function getSongController(req,res){
     const {mood} = req.query;
-    console.log("mood",mood);
+    // console.log("mood",mood);
     
 
-    const song = await songModel.findOne({mood})
+    const song = await songModel.find({mood})
 
     return res.status(200).json({
         message : "Song fetched successfully",
@@ -50,7 +50,16 @@ async function getSongController(req,res){
     })
 }
 
+async function getAllSongController(req,res){
+    const song = await songModel.find()
+    return res.status(200).json({
+        message: "All songs fetched successfully",
+        song
+    })
+}
+
 module.exports = {
     uploadSongController,
-    getSongController
+    getSongController,
+    getAllSongController
 }

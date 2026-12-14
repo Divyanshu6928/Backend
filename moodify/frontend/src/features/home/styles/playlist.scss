@@ -1,0 +1,174 @@
+
+.playlist-container {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    padding: 1.5rem;
+    background: #1e1d1d;
+    border: 1px solid #333;
+    border-radius: 1rem;
+    color: #fff;
+    box-sizing: border-box;
+
+    .playlist-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+
+        .playlist-subtitle {
+            color: #FA6AB2;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        h2 {
+            margin-top: 0.4rem;
+            font-size: 1.4rem;
+        }
+
+        .song-count {
+            color: #FA6AB2;
+            background: rgba(250, 106, 178, 0.1);
+            padding: 0.4rem 0.7rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+    }
+
+    .playlist-songs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        max-height: 480px;
+        overflow-y: auto;
+        padding-right: 0.3rem;
+
+        &::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 1rem;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.65rem;
+            border-radius: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+            border: 1px solid transparent;
+
+            &:hover {
+                background: #292929;
+            }
+
+            &.active {
+                background: rgba(250, 106, 178, 0.09);
+                border-color: rgba(250, 106, 178, 0.3);
+
+                .song-index {
+                    color: #FA6AB2;
+                }
+
+                h4 {
+                    color: #FA6AB2;
+                }
+            }
+
+            .song-index {
+                width: 20px;
+                color: #777;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+
+            .playlist-poster {
+                width: 48px;
+                height: 48px;
+                border-radius: 0.5rem;
+                object-fit: cover;
+                background: #292929;
+            }
+
+            .playlist-song-details {
+                flex: 1;
+                min-width: 0;
+
+                h4 {
+                    color: #eee;
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                span {
+                    display: block;
+                    margin-top: 0.3rem;
+                    color: #999;
+                    font-size: 0.75rem;
+                    text-transform: capitalize;
+                }
+            }
+
+            .playlist-play-btn {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                border: none;
+                background: transparent;
+                color: #FA6AB2;
+                font-size: 1.2rem;
+                cursor: pointer;
+
+                &:hover {
+                    background: rgba(250, 106, 178, 0.15);
+                }
+            }
+        }
+    }
+
+    .empty-playlist {
+        min-height: 230px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        span {
+            font-size: 3rem;
+            color: #FA6AB2;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #888;
+            font-size: 0.85rem;
+        }
+    }
+}
+
+@media (max-width: 500px) {
+    .playlist-container {
+        padding: 1rem;
+
+        .playlist-header h2 {
+            font-size: 1.15rem;
+        }
+    }
+}

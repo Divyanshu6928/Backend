@@ -3,13 +3,16 @@ import './features/shared/style.scss'
 import { RouterProvider } from "react-router"
 import { router } from "./app.route"
 import { AuthProvider } from './features/auth/auth.context'
+import { SongContextProvider } from './features/home/song.context'
 
 
 const App = () => {
   return (
     <div> 
       <AuthProvider>
-        <RouterProvider router={router}/>
+        <SongContextProvider>
+          <RouterProvider router={router}/>
+        </SongContextProvider>
       </AuthProvider>
     </div>
   )

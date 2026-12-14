@@ -8,4 +8,6 @@ songRoute.post('/',upload.single('song'),songController.uploadSongController)
 
 songRoute.get('/',songController.getSongController)
 
+songRoute.get('/all-song',songController.getAllSongController)
+
 module.exports = songRoute
