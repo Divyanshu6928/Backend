@@ -2,7 +2,7 @@ import axios from 'axios'
 import { useEffect } from 'react'
 
 const api = axios.create({
-    baseURL : `${import.meta.env.VITE_API_URL}/api/auth`,
+    baseURL : `/api/auth`,
     withCredentials : true
 })
 
