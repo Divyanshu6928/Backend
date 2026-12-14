@@ -44,12 +44,12 @@ async function registerController(req,res){
 }
 
 async function loginContoller(req,res){
-    const {username,email,password} = req.body;
+    const {identifier,password} = req.body;
 
     const user = await userModel.findOne({
         $or:[
-            {username},
-            {email}
+            {username:identifier},
+            {email:identifier}
         ]
     })
 
@@ -103,10 +103,12 @@ async function logoutController(req,res){
 async function getMeContoller(req,res){
     const user = await userModel.findById(req.user.id)
     return res.status(200).json({
-        message : "Data fetxhed successfully",
+        message : "Data fetched successfully",
         user
     })
 }
+
+
 
 module.exports = {
     registerController,

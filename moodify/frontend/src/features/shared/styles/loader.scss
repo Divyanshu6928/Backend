@@ -1,0 +1,54 @@
+
+.loader-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background: #121212;
+    color: #FA6AB2;
+
+    p {
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+
+    .loader {
+        position: relative;
+        width: 54px;
+        height: 54px;
+        border-radius: 10px;
+
+        div {
+            width: 8%;
+            height: 24%;
+            background: #FA6AB2;
+            position: absolute;
+            left: 50%;
+            top: 30%;
+            opacity: 0;
+            border-radius: 50px;
+            box-shadow: 0 0 8px rgba(250, 106, 178, 0.3);
+            animation: fade458 1s linear infinite;
+        }
+
+        @for $i from 1 through 12 {
+            .bar#{$i} {
+                transform: rotate(#{($i - 1) * 30}deg) translate(0, -130%);
+                animation-delay: #{($i - 12) * 0.1}s;
+            }
+        }
+    }
+}
+
+@keyframes fade458 {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.2;
+    }
+}
