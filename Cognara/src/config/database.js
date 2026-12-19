@@ -12,4 +12,4 @@ const connecttoDb= async ()=>{
     
 }
 
-module.exports=connecttoDb
+export default connecttoDb

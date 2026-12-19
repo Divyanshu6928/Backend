@@ -1,18 +1,18 @@
 import express from "express"
-import { Router } from 'express';
-import { validateUser } from '../middlewares/auth.middleware.js';
-import authController from '../controllers/auth.controller.js';
-import { registerValidator, loginValidator } from '../validators/auth.validation.js';
+import { Router } from "express";
+import { registerController, loginController, getMeController, verifyEmailController } from "../controllers/auth.controller.js";
+import { registerValidator, loginValidator } from "../validators/auth.validation.js";
+import { validateUser } from "../middlewares/auth.middleware.js";
 
 const authRoute = Router()
 
-authRoute.post("/register",registerValidator,authController.registerController)
+authRoute.post("/register",registerValidator,registerController)
 
-authRoute.post("/login",loginValidator,authController.loginController)
+authRoute.post("/login",loginValidator,loginController)
 
-authRoute.get('/get-me',validateUser,authController.getMeController)
+authRoute.get('/get-me',validateUser,getMeController)
 
-authRoute.get("/verify-email",authController.verifyEmailController)
+authRoute.get("/verify-email",verifyEmailController)
 
 
-module.exports = authRoute
+export default authRoute;

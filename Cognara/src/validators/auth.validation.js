@@ -8,7 +8,7 @@ function validate(req, res, next) {
     next();
 }
 
-const registerValidator = [
+export const registerValidator = [
     body("username")
         .trim()
         .notEmpty().withMessage("Username is required")
@@ -27,7 +27,7 @@ const registerValidator = [
     validate
 ];
 
-const loginValidator = [
+export const loginValidator = [
     body("identifier")
         .trim()
         .notEmpty().withMessage("Email or username is required"),
@@ -37,8 +37,3 @@ const loginValidator = [
 
     validate
 ];
-
-module.exports = {
-    registerValidator,
-    loginValidator
-}

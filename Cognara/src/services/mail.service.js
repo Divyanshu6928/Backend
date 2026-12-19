@@ -1,4 +1,4 @@
-
+import "dotenv/config";
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
@@ -23,7 +23,7 @@ transporter.verify()
         console.error("SMTP Connection Error:", error);
     });
 
-async function sendEmail({ to, subject, html, text }) {
+export async function sendEmail({ to, subject, html, text }) {
     const mailOptions = {
         from: process.env.GOOGLE_USER,
         to,
@@ -36,4 +36,4 @@ async function sendEmail({ to, subject, html, text }) {
     console.log("Email sent:", details);
 }
 
-module.exports = { sendEmail };
+export default transporter

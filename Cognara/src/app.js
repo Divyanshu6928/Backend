@@ -11,4 +11,4 @@ app.use(cookieParser())
 // Routes
 app.use("/api/auth",authRoute)
 
-module.exports = app
+export default app

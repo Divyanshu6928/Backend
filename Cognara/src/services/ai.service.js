@@ -1,16 +1,15 @@
 import { ChatGoogle } from '@langchain/google/node';
-import { ChatOllama } from "@langchain/ollama"
 
-const llm = new ChatGoogle({
+const geminiModel = new ChatGoogle({
     apiKey: process.env.GOOGLE_API_KEY,
     model: "gemini-3.5-flash-lite",
 });
 
-async function testAI() {
+export async function testAI() {
     try {
         console.log("Sending request to Gemini...");
 
-        const response = await llm.invoke(
+        const response = await geminiModel.invoke(
             "What is the capital of India?"
         );
 
@@ -21,4 +20,3 @@ async function testAI() {
     }
 }
 
-module.exports = { testAI };

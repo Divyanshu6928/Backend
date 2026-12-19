@@ -19,6 +19,5 @@ const messageSchema = mongoose.Schema({
         timestamps:true
 })
 
-const messageModel = mongoose.model("message",messageSchema)
+export const messageModel = mongoose.model("message",messageSchema)
 
-module.exports = messageModel

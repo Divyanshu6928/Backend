@@ -1,8 +1,8 @@
 import {sendEmail} from '../services/mail.service.js'
-import userModel from '../models/user.model.js';
+import {userModel} from '../models/user.model.js';
 import jwt from 'jsonwebtoken'
 
-async function registerController(req,res){
+export async function registerController(req,res){
     const {name,username,email,password} = req.body;
 
     const isUserAlreadyExists = await userModel.findOne({
@@ -58,7 +58,7 @@ async function registerController(req,res){
     
 }
 
-async function loginController(req,res) {
+export async function loginController(req,res) {
     const{identifier,password} = req.body;
 
     const user = await userModel.findOne({
@@ -112,7 +112,7 @@ async function loginController(req,res) {
     })
 }
 
-async function getMeController(req, res) {
+export async function getMeController(req, res) {
     const userId = req.user.id;
 
     const user = await userModel.findById(userId).select("-password");
@@ -133,7 +133,7 @@ async function getMeController(req, res) {
 }
 
 
-async function verifyEmailController(req,res){
+export async function verifyEmailController(req,res){
     const token = req.query.token;
     // res.cookie(token)
     try{
@@ -168,9 +168,3 @@ async function verifyEmailController(req,res){
         
 }
 
-module.exports ={
-    registerController,
-    verifyEmailController,
-    loginController,
-    getMeController
-}

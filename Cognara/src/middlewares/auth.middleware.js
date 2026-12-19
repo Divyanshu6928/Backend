@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken'
-import userModel from '../models/user.model.js';
 
-async function validateUser(req,res,next){
+export async function validateUser(req,res,next){
     const token = req.cookies.token;
 
     if (!token) {
@@ -30,6 +29,3 @@ async function validateUser(req,res,next){
 
 }
 
-module.exports = {
-    validateUser
-}
