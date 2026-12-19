@@ -59,7 +59,7 @@ export async function registerController(req,res){
 }
 
 export async function loginController(req,res) {
-    const{identifier,password} = req.body;
+    const {identifier,password} = req.body;
 
     const user = await userModel.findOne({
         $or:[
@@ -132,7 +132,6 @@ export async function getMeController(req, res) {
     })
 }
 
-
 export async function verifyEmailController(req,res){
     const token = req.query.token;
     // res.cookie(token)
@@ -155,7 +154,7 @@ export async function verifyEmailController(req,res){
         const html = `
                 <h1>Email Verified Successfully!</h1>
                 <p>Your email has been verified. You can now log in to your account.</p>
-                <a href="http://localhost:3000/login">Go to Login</a>  `
+                <a href="http://localhost:5173/api/auth/login">Go to Login</a>  `
 
         return res.send(html)
     }catch(err){
