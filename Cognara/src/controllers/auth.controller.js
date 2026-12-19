@@ -1,6 +1,6 @@
-const {sendEmail} = require('../services/mail.service')
-const userModel = require("../models/user.model")
-const jwt = require("jsonwebtoken")
+import {sendEmail} from '../services/mail.service.js'
+import userModel from '../models/user.model.js';
+import jwt from 'jsonwebtoken'
 
 async function registerController(req,res){
     const {name,username,email,password} = req.body;

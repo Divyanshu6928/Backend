@@ -1,4 +1,5 @@
-const { ChatGoogle } = require("@langchain/google/node");
+import { ChatGoogle } from '@langchain/google/node';
+import { ChatOllama } from "@langchain/ollama"
 
 const llm = new ChatGoogle({
     apiKey: process.env.GOOGLE_API_KEY,

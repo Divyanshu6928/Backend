@@ -1,5 +1,5 @@
-const jwt = require("jsonwebtoken")
-const userModel = require("../models/user.model")
+import jwt from 'jsonwebtoken'
+import userModel from '../models/user.model.js';
 
 async function validateUser(req,res,next){
     const token = req.cookies.token;

@@ -1,4 +1,4 @@
-const mongoose = require("mongoose").default
+import mongoose from "mongoose"
 
 
 const messageSchema = mongoose.Schema({

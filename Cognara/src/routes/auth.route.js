@@ -1,8 +1,10 @@
-const express = require("express")
-const authRoute = express.Router()
-const {validateUser} = require('../middlewares/auth.middleware')
-const authController = require('../controllers/auth.controller')
-const {registerValidator,loginValidator} = require("../validators/auth.validation")
+import express from "express"
+import { Router } from 'express';
+import { validateUser } from '../middlewares/auth.middleware.js';
+import authController from '../controllers/auth.controller.js';
+import { registerValidator, loginValidator } from '../validators/auth.validation.js';
+
+const authRoute = Router()
 
 authRoute.post("/register",registerValidator,authController.registerController)
 

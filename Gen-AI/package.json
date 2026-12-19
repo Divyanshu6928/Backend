@@ -1,0 +1,21 @@
+{
+  "name": "gen-ai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/mistralai": "^1.2.2",
+    "@tavily/core": "^1.1.0",
+    "dotenv": "^18.0.10",
+    "langchain": "^1.6.12",
+    "readline-sync": "^1.4.10"
+  }
+}

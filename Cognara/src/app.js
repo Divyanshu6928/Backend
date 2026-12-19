@@ -1,8 +1,10 @@
-const express = require("express")
-const app = express()
-const cookieParser = require("cookie-parser")
-const authRoute = require("./routes/auth.route")
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import authRoute from './routes/auth.route.js';
 
+const app = express();
+
+// Middlewares
 app.use(express.json())
 app.use(cookieParser())
 
