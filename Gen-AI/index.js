@@ -1,56 +1,53 @@
-require("dotenv").config();
 
-const { tavily } = require("@tavily/core");
+import dotenv from "dotenv";
+dotenv.config();
 
-const tvly = tavily({
-    apiKey: process.env.TAVILY_KEY
+import readline from "readline/promises";
+import { stdin as input, stdout as output } from "process";
+
+import { ChatGoogle } from "@langchain/google/node";
+
+const rl = readline.createInterface({
+    input,
+    output
 });
 
-async function main() {
+const geminiModel = new ChatGoogle({
+    apiKey: process.env.GOOGLE_API_KEY,
+    model: "gemini-3.5-flash-lite",
+});
+
+const messages = []
+
+async function chat() {
+    console.log("Gemini Chatbot Started!");
+    console.log("Type 'exit' to quit.\n");
+
     try {
-        const response = await tvly.crawl(
-            "https://docs.langchain.com",
-            {
-                maxDepth: 2,
-                limit: 10
+        while (true) {
+            const userInput = await rl.question("You: ");
+            messages.push(userInput)
+            if (userInput.trim().toLowerCase() === "exit") {
+                console.log("Goodbye!");
+                break;
             }
-        );
 
-console.log(response);
+            if (!userInput.trim()) {
+                continue;
+            }
 
-        console.log(response);
-    } catch (error) {
-        console.error("Tavily Error:", error.message);
+            try {
+                const response = await geminiModel.invoke(messages);
+
+                console.log("AI:", response.content);
+
+            } catch (error) {
+                console.error("AI Error:", error.message);
+            }
+        }
+    } finally {
+        rl.close();
     }
 }
 
-main();
-// import readline from "readline";
-// import { ChatMistralAI } from "@langchain/mistralai";
-
-// const rl = readline.createInterface({
-//     input: process.stdin,
-//     output: process.stdout
-// });
-
-// const model = new ChatMistralAI({
-//     model: "mistral-large-latest",
-//     temperature: 0
-// });
-
-// rl.question("What is your name? ", async (name) => {
-//     console.log(`Hello, ${name}`);
-
-//     try {
-//         const response = await model.invoke(
-//             "What is the capital of India?"
-//         );
-
-//         console.log(response.content);
-//     } catch (error) {
-//         console.error("AI Error:", error.message);
-//     } finally {
-//         rl.close();
-//     }
-// });
-// npm i @tavily/core
+chat();
