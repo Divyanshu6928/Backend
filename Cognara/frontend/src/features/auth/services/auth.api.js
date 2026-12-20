@@ -17,6 +17,7 @@ export async function login({identifier,password}) {
     const response = await api.post('/login',{
         identifier,password
     })
+    return response.data
 }
 
 export async function getMe(){

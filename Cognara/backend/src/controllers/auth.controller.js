@@ -152,9 +152,49 @@ export async function verifyEmailController(req,res){
         user.save()
 
         const html = `
-                <h1>Email Verified Successfully!</h1>
-                <p>Your email has been verified. You can now log in to your account.</p>
-                <a href="http://localhost:5173/api/auth/login">Go to Login</a>  `
+                <!DOCTYPE html>
+                <html lang="en">
+                    <head>
+                    <meta charset="UTF-8" />
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <title>Email verified | Cognara</title>
+                    </head>
+                    <body style="margin:0; padding:0; background-color:#f7f7f5; font-family:Arial,sans-serif; color:#191919;">
+                    <div style="min-height:100vh; padding:24px; box-sizing:border-box; display:flex; align-items:center; justify-content:center;">
+                        <div style="width:100%; max-width:460px; padding:40px 32px; box-sizing:border-box; text-align:center; background-color:#ffffff; border:1px solid #e5e5e5; border-radius:18px; box-shadow:0 8px 30px rgba(0,0,0,0.05);">
+                        <img
+                            src="https://ik.imagekit.io/ozdackfq4/Cognara%20Purple%20Ribbon%20Logo%20(1).png"
+                            alt="Cognara"
+                            style="display:block; width:auto; height:56px; max-width:100%; margin:0 auto 32px;"
+                        />
+
+                        <div style="width:64px; height:64px; margin:0 auto 20px; border-radius:50%; background-color:#f3e8ff; color:#7e22ce; font-size:30px; line-height:64px;">
+                            ✓
+                        </div>
+
+                        <h1 style="margin:0 0 12px; font-size:26px; line-height:1.3; font-weight:600;">
+                            Email verified successfully!
+                        </h1>
+
+                        <p style="margin:0; color:#737373; font-size:15px; line-height:1.7;">
+                            Your email has been verified. You can now sign in to your Cognara account.
+                        </p>
+
+                        <a
+                            href="http://localhost:5173/login"
+                            style="display:block; margin-top:28px; padding:14px 20px; border-radius:10px; background-color:#191919; color:#ffffff; text-decoration:none; font-size:15px; font-weight:600;"
+                        >
+                            Go to login
+                        </a>
+
+                        <p style="margin:24px 0 0; color:#a3a3a3; font-size:12px;">
+                            Thanks for joining Cognara.
+                        </p>
+                        </div>
+                    </div>
+                    </body>
+                </html>
+                `;
 
         return res.send(html)
     }catch(err){

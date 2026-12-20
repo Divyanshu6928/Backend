@@ -2,11 +2,14 @@ import { createBrowserRouter } from "react-router";
 import Login from "../features/auth/pages/Login";
 import Register from "../features/auth/pages/Register";
 import { Navigate } from "react-router";
+import CheckEmail from "../features/auth/pages/checkEmail";
+import Dashboard from "../features/chat/pages/Dashboard";
+import Protected from "../features/auth/components/Protected";
 
 export const router = createBrowserRouter([
     {
         path:'/',
-        element:<h1>Dashboard</h1>
+        element:<Protected><Dashboard/></Protected>
     },
     {
         path:'/dashboard',
@@ -19,6 +22,10 @@ export const router = createBrowserRouter([
     {
         path:'/register',
         element:<Register/>
+    },
+    {
+        path:'/check-email',
+        element:<CheckEmail/>
     }
 ])
 

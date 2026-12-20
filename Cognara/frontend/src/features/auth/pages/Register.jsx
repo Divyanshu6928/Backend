@@ -1,16 +1,32 @@
 import React, { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { useSelector } from "react-redux";
+import { useAuth } from "../hooks/useAuth";
+import Loader from "../../shared/components/Loader";
 
 const Register = () => {
-  const [name, setName] = useState("wjhdv");
+  const [name, setName] = useState("");
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleSubmit(e) {
+  const { handleRegister } = useAuth();
+  const navigate = useNavigate();
+  const loading = useSelector((state) => state.auth.loading);
+  const error = useSelector((state) => state.auth.error);
+
+  async function handleSubmit(e) {
     e.preventDefault();
 
-    // Add your registration logic here using { name, username, email, password }
+    const result = await handleRegister({ name, username, email, password });
+
+    if (result) {
+      navigate("/check-email", { state: { email } });
+    }
+  }
+
+  if (loading) {
+    return <Loader />;
   }
 
   return (
@@ -31,6 +47,15 @@ const Register = () => {
           </p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+            {error && (
+              <p
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                {error}
+              </p>
+            )}
+
             <div>
               <label htmlFor="name" className="mb-2 block text-sm font-medium">
                 Full name
@@ -93,14 +118,18 @@ const Register = () => {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 focus:outline-none focus:ring-4 focus:ring-neutral-300"
+              disabled={loading}
+              className="w-full cursor-pointer rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-700 focus:outline-none focus:ring-4 focus:ring-neutral-300 disabled:cursor-not-allowed disabled:opacity-60"
             >
               Create account
             </button>
 
             <p className="text-center text-sm text-neutral-500">
               Already have an account?{" "}
-              <Link to="/login" className="font-medium text-violet-700 hover:text-violet-800">
+              <Link
+                to="/login"
+                className="cursor-pointer font-medium text-violet-700 hover:text-violet-800"
+              >
                 Sign in
               </Link>
             </p>
