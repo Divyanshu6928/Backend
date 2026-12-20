@@ -1,11 +1,19 @@
-import React from 'react'
+import { useEffect } from "react";
+import { useChat } from "../hooks/useChat";
+import { useSelector } from 'react-redux'
 
 const Dashboard = () => {
-  return (
-    <div>
-      Dashboard
-    </div>
-  )
-}
+    const user = useSelector((state)=>state.auth.user)
+    console.log(user);
 
-export default Dashboard
+    useEffect(() => {
+        const socket = useChat();
+        
+
+        // return () => socket.disconnect();
+    }, []);
+
+    return <div>Dashboard</div>;
+};
+
+export default Dashboard;
