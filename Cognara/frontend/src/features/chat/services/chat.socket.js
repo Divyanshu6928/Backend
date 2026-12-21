@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 
 export function initializeSocketConnection() {
-    const socket = io("https://cognara-3zna.onrender.com/", {
+    const socket = io("https://cognara-3zna.onrender.com", {
         withCredentials: true,
     });
 
