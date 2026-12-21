@@ -12,7 +12,7 @@ app.use(express.json())
 app.use(cookieParser())
 app.use(morgan("dev"))
 app.use(cors({
-    origin:"https://cognara-3zna.onrender.com/",
+    origin:"https://cognara-3zna.onrender.com",
     credentials:true
 }))
 

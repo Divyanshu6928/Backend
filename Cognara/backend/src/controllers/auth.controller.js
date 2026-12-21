@@ -22,7 +22,7 @@ export async function registerController(req,res){
     const emailVerificationToken = jwt.sign({
         id:user._id,
         email:user.email
-    },process.env.JWT_SECRET_KEY)
+    },process.env.JWT_SECRET_KEY, { expiresIn: '7d' })
 
     /**
      * Node mailer implement karna hai
@@ -181,7 +181,7 @@ export async function verifyEmailController(req,res){
                         </p>
 
                         <a
-                            href="https://cognara-3zna.onrender.com/api/auth/login"
+                            href="https://cognara-3zna.onrender.com/login"
                             style="display:block; margin-top:28px; padding:14px 20px; border-radius:10px; background-color:#191919; color:#ffffff; text-decoration:none; font-size:15px; font-weight:600;"
                         >
                             Go to login
