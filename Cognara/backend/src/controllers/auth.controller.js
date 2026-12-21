@@ -38,7 +38,7 @@ export async function registerController(req,res){
                     <h2 style="color:#171717;">Welcome to Cognara, ${username}! 👋</h2>
                     <p>Thanks for joining us. We're excited to have you on board!</p>
                     <p>Please verify your email to activate your account.</p>
-                    <a href="http://localhost:3000/api/auth/verify-email?token=${emailVerificationToken}"
+                    <a href="https://cognara-3zna.onrender.com//api/auth/verify-email?token=${emailVerificationToken}"
                     style="display:inline-block; padding:12px 24px; background:#171717; color:white; text-decoration:none; border-radius:6px;">
                     Verify Email
                     </a>
@@ -181,7 +181,7 @@ export async function verifyEmailController(req,res){
                         </p>
 
                         <a
-                            href="http://localhost:5173/login"
+                            href="https://cognara-3zna.onrender.com/api/auth/login"
                             style="display:block; margin-top:28px; padding:14px 20px; border-radius:10px; background-color:#191919; color:#ffffff; text-decoration:none; font-size:15px; font-weight:600;"
                         >
                             Go to login
