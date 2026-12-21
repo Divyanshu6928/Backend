@@ -15,7 +15,10 @@ const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3000;
 
-const frontendPath = path.join(__dirname, '../frontend/dist');
+const frontendPath = path.join(
+    __dirname,
+    "../frontend/dist"
+);
 
 // Serve frontend static files
 app.use((await import('express')).default.static(frontendPath));
