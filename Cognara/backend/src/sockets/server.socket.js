@@ -8,7 +8,7 @@ export function initServer(httpServer){
      */
     io = new Server(httpServer,{
         cors:{
-            origin:"https://cognara-3zna.onrender.com/",
+            origin:"https://cognara-3zna.onrender.com",
             credentials:true
         }
     })
