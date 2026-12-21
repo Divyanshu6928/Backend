@@ -78,9 +78,6 @@ async function loginContoller(req,res){
         message:"Login successfull",
         user
     })
-
-
-
 }
 
 async function logoutController(req,res){

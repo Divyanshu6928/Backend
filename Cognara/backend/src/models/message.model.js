@@ -2,7 +2,7 @@ import mongoose from "mongoose"
 
 
 const messageSchema = mongoose.Schema({
-    chat:{
+    chatId:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"chats",
         required:[true, "Chat is required"]

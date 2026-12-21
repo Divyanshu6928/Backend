@@ -1,6 +1,7 @@
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import authRoute from './routes/auth.route.js';
+import chatRoute from './routes/chat.route.js';
 import morgan from "morgan"
 import cors from "cors"
 
@@ -17,5 +18,6 @@ app.use(cors({
 
 // Routes
 app.use("/api/auth",authRoute)
+app.use("/api/chats", chatRoute)
 
 export default app

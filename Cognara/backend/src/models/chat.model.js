@@ -1,10 +1,10 @@
 import mongoose from "mongoose"
 
 const chatSchema = mongoose.Schema({
-    username:{
+    user:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"users",
-        required:[true, "Username is required"]
+        required:[true, "user is required"]
     },
     title:{
         type:String,

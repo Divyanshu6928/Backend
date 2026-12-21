@@ -15,7 +15,7 @@ export function useAuth(){
         try{
             dispatch(setLoading(true))
             const data = await register({name,username,email,password})
-
+            return data
         }catch (err) {
             dispatch(setError(getErrorMessage(err, "Registration failed")));
             return null;
